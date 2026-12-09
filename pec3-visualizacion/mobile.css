@@ -1,6 +1,14 @@
 .bar-fill.direct{background:#8aa8ad}
 .bar-fill.agency{background:#35566a}
 .lead-mobile{display:none}
+.season-mobile{display:none}
+.season-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}
+.season-head label{font-size:.9rem;font-weight:650}.season-head select{font:inherit;padding:8px 12px;border:1px solid #b7c1bd;border-radius:6px;background:white;color:var(--ink)}
+.season-legend{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:.84rem;margin:14px 0}
+.season-legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;background:#3c5a6e;border-radius:50%}
+.season-legend .long-cohort:before{background:#a95800;border-radius:0;transform:rotate(45deg)}
+.season-svg-wrap svg{display:block;width:100%;height:auto}
+@media(max-width:750px){.season-head{display:block}.season-head label{display:block;margin-bottom:8px}.season-svg-wrap{display:none}.season-mobile{display:block}.season-month{padding:10px 0;border-top:1px solid var(--line)}.season-month>strong{font-size:.9rem}.season-mobile-row{display:grid;grid-template-columns:86px 1fr 76px;gap:7px;align-items:center;margin:8px 0;font-size:.81rem}.season-mobile-row>span:last-child{text-align:right}.season-mobile-track{height:12px;background:#edf1ef;display:block}.season-mobile-track>span{display:block;height:100%}}
 .aviso-chart{margin-top:22px}
 .aviso-group{border-top:1px solid var(--line);padding:12px 0}
 .aviso-group>strong{display:block;font-size:.95rem;margin-bottom:8px}

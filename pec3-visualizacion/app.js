@@ -125,5 +125,50 @@
     const year2016=d.momento_sensibilidad.find(r=>r.escenario==='Solo 2016');
     $('#aviso-sensibilidad').textContent=`La preparación también cambia este resumen: al contar una sola vez cada fila distinta, la mediana es de ${fmt.format(unique.mediana_dias)} días (n = ${fmt.format(unique.cancelaciones)}); al usar solo 2016, de ${fmt.format(year2016.mediana_dias)} días (n = ${fmt.format(year2016.cancelaciones)}).`;
   }
-  drawLead();drawChannel();drawTiming();
+  function drawSeason(){
+    const hotel=$('#season-hotel').value;
+    const rows=d.temporada.filter(r=>r.hotel===hotel).sort((a,b)=>a.mes_num-b.mes_num);
+    const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    const svg=$('#season-chart');svg.replaceChildren();
+    const x=v=>120+v*560, y=i=>48+i*33;
+    const shortColor='#3c5a6e',longColor='#a95800';
+    [0,.25,.5,.75,1].forEach(value=>{
+      svg.appendChild(svgEl('line',{x1:x(value),x2:x(value),y1:25,y2:430,class:'grid'}));
+      const label=svgEl('text',{x:x(value),y:458,'text-anchor':'middle',class:'tick'});label.textContent=`${value*100} %`;svg.appendChild(label);
+    });
+    rows.forEach((r,i)=>{
+      const label=svgEl('text',{x:102,y:y(i)+5,'text-anchor':'end',class:'tick'});label.textContent=months[r.mes_num-1];svg.appendChild(label);
+      if(r.tasa_corto!==null&&r.tasa_largo!==null)svg.appendChild(svgEl('line',{x1:x(r.tasa_corto),x2:x(r.tasa_largo),y1:y(i),y2:y(i),stroke:'#b6c0bc','stroke-width':2}));
+      [['corto',shortColor],['largo',longColor]].forEach(([group,color])=>{
+        const rate=r[`tasa_${group}`];if(rate===null||r[`reservas_${group}`]===0)return;
+        const point=group==='corto'?svgEl('circle',{cx:x(rate),cy:y(i),r:6,fill:color}):svgEl('rect',{x:x(rate)-5,y:y(i)-5,width:10,height:10,transform:`rotate(45 ${x(rate)} ${y(i)})`,fill:color});
+        const title=svgEl('title');title.textContent=`${months[r.mes_num-1]}, ${group==='corto'?'0 a 7':'181 a 365'} días: ${pct(rate)}, ${fmt.format(r[`marcadas_${group}`])} / ${fmt.format(r[`reservas_${group}`])} reservas`;point.appendChild(title);svg.appendChild(point);
+      });
+    });
+    const axis=svgEl('text',{x:400,y:493,'text-anchor':'middle',class:'axislabel'});axis.textContent='Proporción con is_canceled = 1';svg.appendChild(axis);
+    svg.setAttribute('aria-label',`${names[hotel]}, 2016: proporción por mes de llegada, comparando reservas de 0 a 7 días y de 181 a 365 días de antelación`);
+    const tbody=$('#season-table tbody');tbody.replaceChildren();
+    const mobile=$('#season-mobile');mobile.replaceChildren();
+    rows.forEach(r=>{
+      const tr=document.createElement('tr');const month=document.createElement('th');month.scope='row';month.textContent=months[r.mes_num-1];tr.appendChild(month);
+      ['corto','largo'].forEach(group=>{const td=document.createElement('td');td.textContent=r[`reservas_${group}`]===0?'Sin reservas':`${pct(r[`tasa_${group}`])} · ${fmt.format(r[`marcadas_${group}`])} / ${fmt.format(r[`reservas_${group}`])}`;tr.appendChild(td);});tbody.appendChild(tr);
+      const box=document.createElement('div');box.className='season-month';
+      const head=document.createElement('strong');head.textContent=months[r.mes_num-1];box.appendChild(head);
+      ['corto','largo'].forEach(group=>{
+        const row=document.createElement('div');row.className='season-mobile-row';
+        const name=document.createElement('span');name.textContent=group==='corto'?'0 a 7 días':'181 a 365 días';
+        const track=document.createElement('span');track.className='season-mobile-track';
+        if(r[`reservas_${group}`]>0){const fill=document.createElement('span');fill.style.width=`${100*r[`tasa_${group}`]}%`;fill.style.background=group==='corto'?shortColor:longColor;track.appendChild(fill);}
+        const value=document.createElement('span');value.textContent=r[`reservas_${group}`]>0?pct(r[`tasa_${group}`]):'Sin reservas';
+        row.append(name,track,value);box.appendChild(row);
+      });mobile.appendChild(box);
+    });
+    const city=d.temporada_resumen.find(r=>r.hotel==='City Hotel'),resort=d.temporada_resumen.find(r=>r.hotel==='Resort Hotel');
+    $('#season-summary').textContent=`En los meses con ambos grupos, el tramo de 181 a 365 días presenta una proporción mayor: ${city.meses_largo_mayor} de ${city.comparables} meses comparables en el hotel urbano y ${resort.meses_largo_mayor} de ${resort.comparables} en el resort.`;
+    $('#season-caption').textContent=hotel==='City Hotel'
+      ? 'En enero y febrero no hay reservas de 181 a 365 días: esos meses no permiten comparar ambos tramos. La ausencia no significa que la tasa sea cero.'
+      : 'En enero y febrero, el tramo de 181 a 365 días solo contiene 7 y 14 reservas. Sus porcentajes son sensibles a unos pocos casos; consulta los tamaños en la tabla.';
+  }
+  $('#season-hotel').addEventListener('change',drawSeason);
+  drawLead();drawChannel();drawTiming();drawSeason();
 })();

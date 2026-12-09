@@ -63,6 +63,18 @@
           <div class="table-scroll"><table><caption>Porcentaje de is_canceled = 1 al contar una sola vez cada fila distinta, 2015 a 2017</caption><thead><tr><th>Antelación</th><th>Hotel urbano</th><th>Resort</th></tr></thead><tbody><tr><th scope="row">0 a 7 días</th><td>10,5 %</td><td>6,0 %</td></tr><tr><th scope="row">181 a 365 días</th><td>44,5 %</td><td>34,4 %</td></tr></tbody></table></div>
           <p>También se conserva el contraste al excluir las no presentaciones y al aplicar los filtros del guion docente. La dirección del resultado se mantiene en estas pruebas; su magnitud depende de cómo se prepara el archivo.</p>
         </details>
+        <details class="robustness" id="temporada">
+          <summary>Comprobar el patrón por mes de llegada (2016)</summary>
+          <p>¿Podría influir que los grupos se concentren en épocas diferentes? Comparamos los mismos tramos de antelación dentro de cada mes de llegada y de cada hotel. Usamos 2016, el único año completo.</p>
+          <p id="season-summary">En los meses con ambos grupos, el tramo de 181 a 365 días presenta una proporción mayor: 10 meses en el hotel urbano y 12 en el resort.</p>
+          <div class="season-head"><label for="season-hotel">Hotel que quieres comprobar</label><select id="season-hotel"><option value="City Hotel">Hotel urbano</option><option value="Resort Hotel">Resort</option></select></div>
+          <div class="season-legend"><span class="short-cohort">0 a 7 días de antelación</span><span class="long-cohort">181 a 365 días de antelación</span></div>
+          <div class="season-svg-wrap"><svg id="season-chart" viewBox="0 0 760 510" role="img" aria-label="Comparación de cancelaciones por mes de llegada en 2016"></svg></div>
+          <div id="season-mobile" class="season-mobile"></div>
+          <p id="season-caption" class="chart-caption" aria-live="polite"></p>
+          <details><summary>Ver porcentajes y tamaños de los grupos</summary><div class="table-scroll"><table id="season-table"><caption>2016. Número marcado / total de reservas de cada grupo. Se usa is_canceled = 1, que incluye no presentaciones, igual que en el gráfico principal.</caption><thead><tr><th>Mes de llegada</th><th>0 a 7 días</th><th>181 a 365 días</th></tr></thead><tbody></tbody></table></div></details>
+          <p class="chart-caption">El mes corresponde a la llegada prevista, no a la fecha en que se registra la cancelación. Comparar por mes ayuda a comprobar el patrón, pero no a aislar un efecto causal de la antelación ni a establecer una estacionalidad general con un solo año.</p>
+        </details>
       </div>
     </section>
 
@@ -103,14 +115,14 @@
       <div class="section-number">05 / Conclusión</div>
       <div class="section-body">
         <h2>Qué muestran los datos y hasta dónde llegan</h2>
-        <p>En estos dos hoteles, el tramo de 181 a 365 días presenta una proporción mayor de cancelaciones o no presentaciones que el de 0 a 7 días. La comparación se mantiene al separar los hoteles y dentro de los canales directo y de agencias u operadores. Para un responsable de reservas, la lectura útil es distinguir estos grupos al interpretar sus cifras históricas.</p>
+        <p>En estos dos hoteles, el tramo de 181 a 365 días presenta una proporción mayor de cancelaciones o no presentaciones que el de 0 a 7 días. La comparación también aparece dentro de los canales directo y de agencias u operadores y, en 2016, dentro de los meses con datos para ambos grupos. Para un responsable de reservas, la lectura útil es distinguir estos grupos al interpretar sus cifras históricas.</p>
         <p>Además de la proporción, importa el momento: muchas cancelaciones se registran con semanas de margen. El resultado no implica que todas ocasionen una pérdida de ingresos; los cobros finales y la reventa de habitaciones no están disponibles.</p>
         <p>Son dos establecimientos y datos de 2015 a 2017. La subida no es continua en todos los subgrupos, y la magnitud cambia al tratar las filas idénticas de otra manera. Los datos no recogen los motivos individuales de cancelación. El tiempo disponible para cancelar, el canal y las condiciones de la reserva son explicaciones que pueden coexistir; estas comparaciones no permiten aislar sus efectos.</p>
       </div>
     </section>
 
     <footer>
-      <p><strong>Datos y método.</strong> 119.390 reservas de dos hoteles portugueses. Tasas calculadas con <code>is_canceled</code>, <code>lead_time</code>, <code>hotel</code>, <code>distribution_channel</code> y año de llegada. Para estas comparaciones no se excluyeron reservas. Los tramos tienen tamaños diferentes; la tabla bajo el gráfico indica cuántas observaciones contiene cada uno.</p>
+      <p><strong>Datos y método.</strong> El archivo contiene 119.390 reservas. El gráfico principal y la comparación de canales usan todas las filas; la comprobación mensual usa solo 2016. El análisis del momento usa únicamente las 43.017 reservas con estado Canceled. Las tablas indican los tamaños y denominadores de los grupos. Un grupo sin reservas se muestra como ausente, nunca como una tasa del 0 %.</p>
       <p>Fuente: <a href="https://repositorio.iscte-iul.pt/server/api/core/bitstreams/88f580a0-b8a6-4e35-9910-cba3968e3351/content" target="_blank" rel="noopener noreferrer">António, Almeida y Nunes, <em>Hotel booking demand datasets</em> (2019)</a>. Cálculos reproducibles en R: scripts incluidos en este proyecto.</p>
     </footer>
   </main>
