@@ -98,5 +98,32 @@
   }
   $('#hotel-select').addEventListener('change',drawChannel);
   $('#lead-select').addEventListener('change',drawChannel);
-  drawLead();drawChannel();
+  function drawTiming(){
+    const total=d.momento_total[0];
+    $('#aviso-mediana').textContent=`${fmt.format(total.mediana_dias)} días`;
+    $('#aviso-mas30').textContent=pct(total.proporcion_mas_30);
+    $('#aviso-ultima-semana').textContent=pct(total.proporcion_hasta_7);
+    const wrap=$('#aviso-chart');wrap.replaceChildren();
+    const labels={'Mismo día':'Mismo día','1-7':'1 a 7 días','8-30':'8 a 30 días','31-90':'31 a 90 días','>90':'Más de 90 días'};
+    Object.entries(labels).forEach(([band,label])=>{
+      const group=document.createElement('div');group.className='aviso-group';
+      const head=document.createElement('strong');head.textContent=label;group.appendChild(head);
+      hotels.forEach(h=>{
+        const r=d.momento_distribucion.find(x=>x.hotel===h&&x.tramo_aviso===band);
+        const row=document.createElement('div');row.className='aviso-row';
+        const name=document.createElement('span');name.textContent=names[h];
+        const track=document.createElement('span');track.className='aviso-track';
+        const fill=document.createElement('span');fill.className='aviso-fill';fill.style.width=`${100*r.proporcion}%`;fill.style.background=colors[h];track.appendChild(fill);
+        const val=document.createElement('span');val.textContent=`${pct(r.proporcion)} · n = ${fmt.format(r.cancelaciones)}`;
+        row.append(name,track,val);group.appendChild(row);
+      });
+      wrap.appendChild(group);
+    });
+    const large=hotels.map(h=>d.momento_tramos.find(r=>r.hotel===h&&r.tramo_antelacion==='181-365'));
+    $('#aviso-largo').textContent=`Entre las cancelaciones de reservas registradas con 181 a 365 días de antelación, la mediana del margen hasta la llegada es de ${fmt.format(large[0].mediana_dias)} días en el hotel urbano (n = ${fmt.format(large[0].cancelaciones)}) y de ${fmt.format(large[1].mediana_dias)} en el resort (n = ${fmt.format(large[1].cancelaciones)}).`;
+    const unique=d.momento_sensibilidad.find(r=>r.escenario==='Sin filas idénticas adicionales');
+    const year2016=d.momento_sensibilidad.find(r=>r.escenario==='Solo 2016');
+    $('#aviso-sensibilidad').textContent=`La preparación también cambia este resumen: al contar una sola vez cada fila distinta, la mediana es de ${fmt.format(unique.mediana_dias)} días (n = ${fmt.format(unique.cancelaciones)}); al usar solo 2016, de ${fmt.format(year2016.mediana_dias)} días (n = ${fmt.format(year2016.cancelaciones)}).`;
+  }
+  drawLead();drawChannel();drawTiming();
 })();

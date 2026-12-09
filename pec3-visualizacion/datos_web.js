@@ -572,5 +572,320 @@ window.PEC3_DATOS = {
       "media": 0.38240047,
       "marcadas": 2603
     }
+  ],
+  "momento_total": [
+    {
+      "cancelaciones": 43017,
+      "mediana_dias": 56,
+      "media_dias": 88.2877467,
+      "p25_dias": 19,
+      "p75_dias": 130,
+      "mismo_dia": 881,
+      "hasta_7_dias": 5135,
+      "proporcion_hasta_7": 0.11937141,
+      "mas_30_dias": 28515,
+      "proporcion_mas_30": 0.66287747
+    }
+  ],
+  "momento_hotel": [
+    {
+      "hotel": "City Hotel",
+      "cancelaciones": 32186,
+      "mediana_dias": 58,
+      "media_dias": 91.79773815,
+      "p25_dias": 20,
+      "p75_dias": 137,
+      "mismo_dia": 555,
+      "hasta_7_dias": 3870,
+      "proporcion_hasta_7": 0.12023861,
+      "mas_30_dias": 21588,
+      "proporcion_mas_30": 0.6707264
+    },
+    {
+      "hotel": "Resort Hotel",
+      "cancelaciones": 10831,
+      "mediana_dias": 51,
+      "media_dias": 77.85726156,
+      "p25_dias": 17,
+      "p75_dias": 112,
+      "mismo_dia": 326,
+      "hasta_7_dias": 1265,
+      "proporcion_hasta_7": 0.11679439,
+      "mas_30_dias": 6927,
+      "proporcion_mas_30": 0.63955313
+    }
+  ],
+  "momento_tramos": [
+    {
+      "hotel": "City Hotel",
+      "tramo_antelacion": "0-7",
+      "cancelaciones": 1074,
+      "mediana_dias": 1,
+      "media_dias": 2.08566108,
+      "p25_dias": 0,
+      "p75_dias": 4,
+      "mismo_dia": 338,
+      "hasta_7_dias": 1074,
+      "proporcion_hasta_7": 1,
+      "mas_30_dias": 0,
+      "proporcion_mas_30": 0
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_antelacion": "0-7",
+      "cancelaciones": 481,
+      "mediana_dias": 1,
+      "media_dias": 1.56340956,
+      "p25_dias": 0,
+      "p75_dias": 3,
+      "mismo_dia": 216,
+      "hasta_7_dias": 481,
+      "proporcion_hasta_7": 1,
+      "mas_30_dias": 0,
+      "proporcion_mas_30": 0
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_antelacion": "8-30",
+      "cancelaciones": 3684,
+      "mediana_dias": 11,
+      "media_dias": 12.86753529,
+      "p25_dias": 7,
+      "p75_dias": 19,
+      "mismo_dia": 79,
+      "hasta_7_dias": 1156,
+      "proporcion_hasta_7": 0.31378936,
+      "mas_30_dias": 0,
+      "proporcion_mas_30": 0
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_antelacion": "8-30",
+      "cancelaciones": 1334,
+      "mediana_dias": 12,
+      "media_dias": 12.95877061,
+      "p25_dias": 8,
+      "p75_dias": 18,
+      "mismo_dia": 54,
+      "hasta_7_dias": 326,
+      "proporcion_hasta_7": 0.24437781,
+      "mas_30_dias": 0,
+      "proporcion_mas_30": 0
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_antelacion": "31-90",
+      "cancelaciones": 8090,
+      "mediana_dias": 37,
+      "media_dias": 37.61990111,
+      "p25_dias": 19,
+      "p75_dias": 54,
+      "mismo_dia": 72,
+      "hasta_7_dias": 861,
+      "proporcion_hasta_7": 0.10642769,
+      "mas_30_dias": 4939,
+      "proporcion_mas_30": 0.6105068
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_antelacion": "31-90",
+      "cancelaciones": 2786,
+      "mediana_dias": 36,
+      "media_dias": 38.25951184,
+      "p25_dias": 19,
+      "p75_dias": 55,
+      "mismo_dia": 24,
+      "hasta_7_dias": 208,
+      "proporcion_hasta_7": 0.07465901,
+      "mas_30_dias": 1685,
+      "proporcion_mas_30": 0.60480976
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_antelacion": "91-180",
+      "cancelaciones": 8527,
+      "mediana_dias": 93,
+      "media_dias": 87.85516594,
+      "p25_dias": 49,
+      "p75_dias": 127,
+      "mismo_dia": 40,
+      "hasta_7_dias": 503,
+      "proporcion_hasta_7": 0.05898909,
+      "mas_30_dias": 7050,
+      "proporcion_mas_30": 0.8267855
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_antelacion": "91-180",
+      "cancelaciones": 3042,
+      "mediana_dias": 86,
+      "media_dias": 81.19493754,
+      "p25_dias": 40,
+      "p75_dias": 118,
+      "mismo_dia": 22,
+      "hasta_7_dias": 152,
+      "proporcion_hasta_7": 0.04996713,
+      "mas_30_dias": 2447,
+      "proporcion_mas_30": 0.804405
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_antelacion": "181-365",
+      "cancelaciones": 8888,
+      "mediana_dias": 165,
+      "media_dias": 153.66077858,
+      "p25_dias": 68,
+      "p75_dias": 226,
+      "mismo_dia": 23,
+      "hasta_7_dias": 232,
+      "proporcion_hasta_7": 0.02610261,
+      "mas_30_dias": 7976,
+      "proporcion_mas_30": 0.89738974
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_antelacion": "181-365",
+      "cancelaciones": 2982,
+      "mediana_dias": 135.5,
+      "media_dias": 140.87558685,
+      "p25_dias": 57,
+      "p75_dias": 211,
+      "mismo_dia": 10,
+      "hasta_7_dias": 98,
+      "proporcion_hasta_7": 0.03286385,
+      "mas_30_dias": 2613,
+      "proporcion_mas_30": 0.87625755
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_antelacion": ">365",
+      "cancelaciones": 1923,
+      "mediana_dias": 301,
+      "media_dias": 252.59230369,
+      "p25_dias": 63,
+      "p75_dias": 372,
+      "mismo_dia": 3,
+      "hasta_7_dias": 44,
+      "proporcion_hasta_7": 0.02288092,
+      "mas_30_dias": 1623,
+      "proporcion_mas_30": 0.84399376
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_antelacion": ">365",
+      "cancelaciones": 206,
+      "mediana_dias": 296,
+      "media_dias": 250.27184466,
+      "p25_dias": 216,
+      "p75_dias": 352,
+      "mismo_dia": 0,
+      "hasta_7_dias": 0,
+      "proporcion_hasta_7": 0,
+      "mas_30_dias": 182,
+      "proporcion_mas_30": 0.88349515
+    }
+  ],
+  "momento_distribucion": [
+    {
+      "hotel": "City Hotel",
+      "tramo_aviso": "Mismo día",
+      "cancelaciones": 555,
+      "proporcion": 0.01724352
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_aviso": "Mismo día",
+      "cancelaciones": 326,
+      "proporcion": 0.03009879
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_aviso": "1-7",
+      "cancelaciones": 3315,
+      "proporcion": 0.10299509
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_aviso": "1-7",
+      "cancelaciones": 939,
+      "proporcion": 0.0866956
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_aviso": "8-30",
+      "cancelaciones": 6728,
+      "proporcion": 0.20903498
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_aviso": "8-30",
+      "cancelaciones": 2639,
+      "proporcion": 0.24365248
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_aviso": "31-90",
+      "cancelaciones": 9534,
+      "proporcion": 0.29621575
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_aviso": "31-90",
+      "cancelaciones": 3433,
+      "proporcion": 0.31696058
+    },
+    {
+      "hotel": "City Hotel",
+      "tramo_aviso": ">90",
+      "cancelaciones": 12054,
+      "proporcion": 0.37451066
+    },
+    {
+      "hotel": "Resort Hotel",
+      "tramo_aviso": ">90",
+      "cancelaciones": 3494,
+      "proporcion": 0.32259256
+    }
+  ],
+  "momento_sensibilidad": [
+    {
+      "escenario": "Todas las cancelaciones",
+      "cancelaciones": 43017,
+      "mediana_dias": 56,
+      "media_dias": 88.2877467,
+      "p25_dias": 19,
+      "p75_dias": 130,
+      "mismo_dia": 881,
+      "hasta_7_dias": 5135,
+      "proporcion_hasta_7": 0.11937141,
+      "mas_30_dias": 28515,
+      "proporcion_mas_30": 0.66287747
+    },
+    {
+      "escenario": "Sin filas idénticas adicionales",
+      "cancelaciones": 23011,
+      "mediana_dias": 38,
+      "media_dias": 66.02490113,
+      "p25_dias": 13,
+      "p75_dias": 97,
+      "mismo_dia": 762,
+      "hasta_7_dias": 3744,
+      "proporcion_hasta_7": 0.16270479,
+      "mas_30_dias": 12849,
+      "proporcion_mas_30": 0.55838512
+    },
+    {
+      "escenario": "Solo 2016",
+      "cancelaciones": 19669,
+      "mediana_dias": 55,
+      "media_dias": 89.99211958,
+      "p25_dias": 17,
+      "p75_dias": 134,
+      "mismo_dia": 396,
+      "hasta_7_dias": 2664,
+      "proporcion_hasta_7": 0.13544156,
+      "mas_30_dias": 12965,
+      "proporcion_mas_30": 0.65915908
+    }
   ]
 };

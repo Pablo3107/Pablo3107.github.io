@@ -66,8 +66,25 @@
       </div>
     </section>
 
+    <section class="story-section" id="momento">
+      <div class="section-number">03 / Cuándo se cancela</div>
+      <div class="section-body">
+        <h2>Muchas cancelaciones se registran semanas antes de la llegada</h2>
+        <p>La mediana es de <strong id="aviso-mediana">56 días</strong> antes de la llegada prevista. El <strong id="aviso-mas30">66,3 %</strong> de las cancelaciones se registra con más de 30 días de margen y el <strong id="aviso-ultima-semana">11,9 %</strong>, durante los últimos siete días o el mismo día de llegada.</p>
+        <p class="note">Aquí usamos solo las 43.017 reservas con estado final <code>Canceled</code>. Excluimos las 1.207 no presentaciones: no son avisos de cancelación. La fecha es aquella en la que se registró el último estado de la reserva.</p>
+        <div class="chart-card">
+          <div class="chart-head"><div><h3>Cuánto faltaba para la llegada cuando se canceló</h3><p>2015 a 2017 · porcentaje dentro de las cancelaciones de cada hotel</p></div></div>
+          <div id="aviso-chart" class="aviso-chart" aria-label="Distribución del margen de cancelación por hotel"></div>
+          <p class="chart-caption">Cada barra tiene una escala de 0 a 100 %. Los porcentajes de cada hotel suman 100 %. La fecha no informa de la hora del aviso.</p>
+        </div>
+        <p id="aviso-largo">Entre las cancelaciones de reservas registradas con 181 a 365 días de antelación, la mediana del margen hasta la llegada es de 165 días en el hotel urbano y 135,5 en el resort.</p>
+        <p id="aviso-sensibilidad" class="chart-caption">La preparación también cambia este resumen: al contar una sola vez cada fila distinta, la mediana es de 38 días; al usar solo 2016, de 55 días.</p>
+        <p class="note">Un margen largo ofrece tiempo potencial para volver a vender la habitación. El archivo no dice si se revendió ni cuánto se cobró por la cancelación o la no presentación. Tampoco se pueden cancelar meses antes reservas hechas pocos días antes de llegar: la antelación limita el margen posible.</p>
+      </div>
+    </section>
+
     <section class="story-section" id="matiz">
-      <div class="section-number">03 / Matiz</div>
+      <div class="section-number">04 / Matiz</div>
       <div class="section-body">
         <h2>El canal de reserva también cambia la lectura</h2>
         <p>Las reservas directas y las realizadas mediante agencias u operadores tienen proporciones distintas. La diferencia se aprecia incluso al mirar un mismo hotel y un mismo tramo de antelación. Por tanto, la antelación por sí sola no resume todas las diferencias entre reservas.</p>
@@ -83,10 +100,11 @@
     </section>
 
     <section class="story-section conclusion" id="conclusion">
-      <div class="section-number">04 / Conclusión</div>
+      <div class="section-number">05 / Conclusión</div>
       <div class="section-body">
         <h2>Qué muestran los datos y hasta dónde llegan</h2>
         <p>En estos dos hoteles, el tramo de 181 a 365 días presenta una proporción mayor de cancelaciones o no presentaciones que el de 0 a 7 días. La comparación se mantiene al separar los hoteles y dentro de los canales directo y de agencias u operadores. Para un responsable de reservas, la lectura útil es distinguir estos grupos al interpretar sus cifras históricas.</p>
+        <p>Además de la proporción, importa el momento: muchas cancelaciones se registran con semanas de margen. El resultado no implica que todas ocasionen una pérdida de ingresos; los cobros finales y la reventa de habitaciones no están disponibles.</p>
         <p>Son dos establecimientos y datos de 2015 a 2017. La subida no es continua en todos los subgrupos, y la magnitud cambia al tratar las filas idénticas de otra manera. Los datos no recogen los motivos individuales de cancelación. El tiempo disponible para cancelar, el canal y las condiciones de la reserva son explicaciones que pueden coexistir; estas comparaciones no permiten aislar sus efectos.</p>
       </div>
     </section>
