@@ -82,15 +82,27 @@
       <div class="section-number">03 / Cuándo se cancela</div>
       <div class="section-body">
         <h2>Muchas cancelaciones se registran semanas antes de la llegada</h2>
-        <p>La mediana es de <strong id="aviso-mediana">56 días</strong> antes de la llegada prevista. El <strong id="aviso-mas30">66,3 %</strong> de las cancelaciones se registra con más de 30 días de margen y el <strong id="aviso-ultima-semana">11,9 %</strong>, durante los últimos siete días o el mismo día de llegada.</p>
+        <p>En el conjunto completo de <strong>2015 a 2017</strong>, la mediana es de <strong id="aviso-mediana">56 días</strong> antes de la llegada prevista. El <strong id="aviso-mas30">66,3 %</strong> de las cancelaciones se registra con más de 30 días de margen y el <strong id="aviso-ultima-semana">11,9 %</strong>, durante los últimos siete días o el mismo día de llegada.</p>
         <p class="note">Aquí usamos solo las 43.017 reservas con estado final <code>Canceled</code>. Excluimos las 1.207 no presentaciones: no son avisos de cancelación. La fecha es aquella en la que se registró el último estado de la reserva.</p>
         <div class="chart-card">
+          <div class="chart-head"><div><h3>Mediana de días entre cancelación y llegada prevista</h3><p>2015 a 2017 · solo reservas con estado Canceled</p></div></div>
+          <div class="median-axis" aria-hidden="true"><span></span><div><span>0</span><span>20</span><span>40</span><span>60</span><span>80 días</span></div><span></span></div>
+          <div id="aviso-medianas" class="median-chart" aria-label="Mediana de días de margen para ambos hoteles y para cada hotel"></div>
+          <p class="chart-caption">Cada barra representa el valor central de los días de margen de ese grupo. La mediana conjunta se calcula con las 43.017 cancelaciones, sin promediar las medianas de los dos hoteles.</p>
+        </div>
+        <details class="robustness">
+          <summary>Ver cómo se distribuyen las cancelaciones por intervalos</summary>
           <div class="chart-head"><div><h3>Cuánto faltaba para la llegada cuando se canceló</h3><p>2015 a 2017 · porcentaje dentro de las cancelaciones de cada hotel</p></div></div>
           <div id="aviso-chart" class="aviso-chart" aria-label="Distribución del margen de cancelación por hotel"></div>
-          <p class="chart-caption">Cada barra tiene una escala de 0 a 100 %. Los porcentajes de cada hotel suman 100 %. La fecha no informa de la hora del aviso.</p>
-        </div>
-        <p id="aviso-largo">Entre las cancelaciones de reservas registradas con 181 a 365 días de antelación, la mediana del margen hasta la llegada es de 165 días en el hotel urbano y 135,5 en el resort.</p>
-        <p id="aviso-sensibilidad" class="chart-caption">La preparación también cambia este resumen: al contar una sola vez cada fila distinta, la mediana es de 38 días; al usar solo 2016, de 55 días.</p>
+          <p class="chart-caption">Estas barras representan porcentajes de cancelaciones, con escala de 0 a 100 %. No representan medianas en días. Los porcentajes de cada hotel suman 100 %.</p>
+        </details>
+        <details class="robustness">
+          <summary>Comprobar el resultado al filtrar los datos</summary>
+          <p class="chart-caption">Cada fila usa una población diferente. Los 56 días del gráfico principal corresponden al archivo completo de 2015 a 2017; los 55 días corresponden únicamente a 2016.</p>
+          <div class="table-scroll"><table id="aviso-poblaciones"><thead><tr><th>Población analizada</th><th>Cancelaciones</th><th>Mediana</th></tr></thead><tbody></tbody></table></div>
+          <p id="aviso-sensibilidad" class="chart-caption"></p>
+          <p id="aviso-largo" class="chart-caption"></p>
+        </details>
         <p class="note">Un margen largo ofrece tiempo potencial para volver a vender la habitación. El archivo no dice si se revendió ni cuánto se cobró por la cancelación o la no presentación. Tampoco se pueden cancelar meses antes reservas hechas pocos días antes de llegar: la antelación limita el margen posible.</p>
       </div>
     </section>

@@ -1,6 +1,11 @@
 .bar-fill.direct{background:#8aa8ad}
 .bar-fill.agency{background:#35566a}
 .lead-mobile{display:none}
+.median-axis,.median-row{display:grid;grid-template-columns:150px 1fr 85px;gap:14px;align-items:center}
+.median-axis{margin-top:24px;color:var(--muted);font-size:.8rem}
+.median-axis>div{position:relative;height:1.5em}.median-axis>div>span{position:absolute;top:0;transform:translateX(-50%)}.median-axis>div>span:nth-child(1){left:0}.median-axis>div>span:nth-child(2){left:25%}.median-axis>div>span:nth-child(3){left:50%}.median-axis>div>span:nth-child(4){left:75%}.median-axis>div>span:nth-child(5){left:100%}
+.median-row{margin:22px 0}.median-label{font-size:.95rem;font-weight:650}.median-label small{display:block;color:var(--muted);font-size:.76rem;font-weight:400}.median-track{display:block;background:#edf1ef;height:24px;border-radius:3px;overflow:hidden}.median-track>span{display:block;height:100%}.median-row>strong{text-align:right;font-size:1.05rem}
+@media(max-width:750px){.median-axis,.median-row{grid-template-columns:90px 1fr 63px;gap:8px}.median-label{font-size:.83rem}.median-label small{font-size:.72rem}.median-row>strong{font-size:.9rem}.median-axis{font-size:.68rem}}
 .season-mobile{display:none}
 .season-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0}
 .season-head label{font-size:.9rem;font-weight:650}.season-head select{font:inherit;padding:8px 12px;border:1px solid #b7c1bd;border-radius:6px;background:white;color:var(--ink)}

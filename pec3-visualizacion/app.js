@@ -103,6 +103,18 @@
     $('#aviso-mediana').textContent=`${fmt.format(total.mediana_dias)} días`;
     $('#aviso-mas30').textContent=pct(total.proporcion_mas_30);
     $('#aviso-ultima-semana').textContent=pct(total.proporcion_hasta_7);
+    const medians=$('#aviso-medianas');medians.replaceChildren();
+    const medianGroups=[{nombre:'Ambos hoteles',mediana:total.mediana_dias,n:total.cancelaciones,color:'#17263a'},
+      ...hotels.map(h=>{const r=d.momento_hotel.find(x=>x.hotel===h);return {nombre:names[h],mediana:r.mediana_dias,n:r.cancelaciones,color:colors[h]};})];
+    medianGroups.forEach(r=>{
+      const row=document.createElement('div');row.className='median-row';
+      const label=document.createElement('span');label.className='median-label';label.textContent=r.nombre;
+      const n=document.createElement('small');n.textContent=`${fmt.format(r.n)} cancelaciones`;label.appendChild(n);
+      const track=document.createElement('span');track.className='median-track';
+      const fill=document.createElement('span');fill.style.width=`${100*r.mediana/80}%`;fill.style.background=r.color;track.appendChild(fill);
+      const value=document.createElement('strong');value.textContent=`${fmt.format(r.mediana)} días`;
+      row.append(label,track,value);medians.appendChild(row);
+    });
     const wrap=$('#aviso-chart');wrap.replaceChildren();
     const labels={'Mismo día':'Mismo día','1-7':'1 a 7 días','8-30':'8 a 30 días','31-90':'31 a 90 días','>90':'Más de 90 días'};
     Object.entries(labels).forEach(([band,label])=>{
@@ -123,7 +135,10 @@
     $('#aviso-largo').textContent=`Entre las cancelaciones de reservas registradas con 181 a 365 días de antelación, la mediana del margen hasta la llegada es de ${fmt.format(large[0].mediana_dias)} días en el hotel urbano (n = ${fmt.format(large[0].cancelaciones)}) y de ${fmt.format(large[1].mediana_dias)} en el resort (n = ${fmt.format(large[1].cancelaciones)}).`;
     const unique=d.momento_sensibilidad.find(r=>r.escenario==='Sin filas idénticas adicionales');
     const year2016=d.momento_sensibilidad.find(r=>r.escenario==='Solo 2016');
-    $('#aviso-sensibilidad').textContent=`La preparación también cambia este resumen: al contar una sola vez cada fila distinta, la mediana es de ${fmt.format(unique.mediana_dias)} días (n = ${fmt.format(unique.cancelaciones)}); al usar solo 2016, de ${fmt.format(year2016.mediana_dias)} días (n = ${fmt.format(year2016.cancelaciones)}).`;
+    const populationTable=$('#aviso-poblaciones tbody');populationTable.replaceChildren();
+    const populationNames={'Todas las cancelaciones':'Archivo completo, 2015 a 2017','Sin filas idénticas adicionales':'Una copia de cada fila distinta, 2015 a 2017','Solo 2016':'Solo llegadas previstas en 2016'};
+    d.momento_sensibilidad.forEach(r=>{const tr=document.createElement('tr');[populationNames[r.escenario],fmt.format(r.cancelaciones),`${fmt.format(r.mediana_dias)} días`].forEach((value,i)=>{const td=document.createElement(i===0?'th':'td');if(i===0)td.scope='row';td.textContent=value;tr.appendChild(td);});populationTable.appendChild(tr);});
+    $('#aviso-sensibilidad').textContent=`Las cifras de ${fmt.format(year2016.mediana_dias)} días y ${fmt.format(unique.mediana_dias)} días proceden de filtros distintos; no sustituyen a los ${fmt.format(total.mediana_dias)} días del conjunto completo que se explican en el vídeo.`;
   }
   function drawSeason(){
     const hotel=$('#season-hotel').value;
